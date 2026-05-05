@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Serenity — Your daily calm, in your pocket</title>
+<meta name="description" content="Serenity blends meditation, breathwork and sleep into a single soft, intuitive ritual — guiding you back to yourself, one breath at a time." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Serenity — Landing page styles
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --lilac: #C5B4E3;
+  --lilac-deep: #A693D1;
+  --peach: #F7C5A0;
+  --peach-deep: #E8A87C;
+  --mint: #B8DDD0;
+  --blush: #F4C7CD;
+  --sky: #BCD4E6;
+  --charcoal: #1A1A1F;
+  --charcoal-soft: #4A4754;
+  --charcoal-mute: #837E91;
+  --bg: #FFFFFF;
+  --bg-alt: #FBF7FF;
+  --bg-grad: linear-gradient(180deg, #FFFFFF 0%, #F5EFFB 60%, #EFE6F8 100%);
+  --surface: #FFFFFF;
+  --surface-2: #F8F4FB;
+  --hairline: rgba(26, 26, 31, 0.08);
+  --hairline-strong: rgba(26, 26, 31, 0.15);
+  --shadow-sm: 0 4px 14px rgba(51, 51, 51, 0.05);
+  --shadow-md: 0 12px 30px rgba(166, 147, 209, 0.18);
+  --shadow-lg: 0 30px 80px rgba(166, 147, 209, 0.28);
+  --font-head: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Quicksand', system-ui, sans-serif;
+  --r-sm: 14px;
+  --r-md: 22px;
+  --r-lg: 32px;
+  --r-xl: 44px;
+  --container: 1240px;
+}
+
+[data-theme="dark"] {
+  --charcoal: #F4F0FA;
+  --charcoal-soft: #C7C0D6;
+  --charcoal-mute: #8B8499;
+  --bg: #0E0B14;
+  --bg-alt: #15101D;
+  --bg-grad: radial-gradient(1400px 900px at 12% -10%, #2A1F3F 0%, transparent 55%),
+             radial-gradient(1100px 700px at 90% 10%, #3B2532 0%, transparent 50%),
+             linear-gradient(180deg, #0E0B14 0%, #15101D 100%);
+  --surface: #1A1525;
+  --surface-2: #221B30;
+  --hairline: rgba(244, 240, 250, 0.08);
+  --hairline-strong: rgba(244, 240, 250, 0.16);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--charcoal);
+  background: var(--bg);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.4s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ─── Reveal on scroll ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+.reveal.delay-4 { transition-delay: 0.4s; }
+.reveal.delay-5 { transition-delay: 0.5s; }
+
+/* ─── Navigation ─── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.nav.scrolled { border-bottom-color: var(--hairline); }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-head);
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  color: var(--charcoal);
+}
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--lilac), var(--peach));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 18px;
+  box-shadow: 0 6px 16px rgba(166, 147, 209, 0.5);
+}
+.nav-links {
+  display: flex;
+  gap: 36px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal-soft);
+}
+.nav-links a { position: relative; transition: color 0.2s ease; }
+.nav-links a:hover { color: var(--charcoal); }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--lilac-deep);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-actions { display: flex; align-items: center; gap: 14px; }
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.theme-toggle:hover { transform: rotate(15deg); }
+.theme-toggle .sun, .theme-toggle .moon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="light"] .theme-toggle .sun,
+:root:not([data-theme]) .theme-toggle .sun { opacity: 1; transform: scale(1) rotate(0); }
+[data-theme="light"] .theme-toggle .moon,
+:root:not([data-theme]) .theme-toggle .moon { opacity: 0; transform: scale(0.4) rotate(-90deg); }
+[data-theme="dark"] .theme-toggle .sun { opacity: 0; transform: scale(0.4) rotate(90deg); }
+[data-theme="dark"] .theme-toggle .moon { opacity: 1; transform: scale(1) rotate(0); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--charcoal);
+  color: var(--bg);
+  box-shadow: 0 8px 22px rgba(26, 26, 31, 0.2);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(26, 26, 31, 0.3); }
+.btn-ghost {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1px solid var(--hairline-strong);
+}
+.btn-ghost:hover { background: var(--surface-2); transform: translateY(-2px); }
+.btn-pill {
+  background: linear-gradient(135deg, var(--lilac), var(--peach));
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(166, 147, 209, 0.45);
+}
+.btn-pill:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(166, 147, 209, 0.55); }
+
+/* ─── Hero ─── */
+.hero {
+  position: relative;
+  background: var(--bg-grad);
+  padding: 80px 0 100px;
+  overflow: hidden;
+}
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  opacity: 0.6;
+}
+.hero-blob.b1 { width: 480px; height: 480px; top: -120px; right: -120px; background: var(--peach); }
+.hero-blob.b2 { width: 520px; height: 520px; bottom: -200px; left: -200px; background: var(--lilac); }
+[data-theme="dark"] .hero-blob.b1 { background: #6E3A4F; opacity: 0.55; }
+[data-theme="dark"] .hero-blob.b2 { background: #4A3B7A; opacity: 0.6; }
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--charcoal-soft);
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+}
+.eyebrow .dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+.eyebrow .dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2D8A6F;
+  box-shadow: 0 0 0 4px rgba(45, 138, 111, 0.25);
+  animation: livepulse 2s infinite;
+}
+@keyframes livepulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(45, 138, 111, 0.25); }
+  50% { box-shadow: 0 0 0 8px rgba(45, 138, 111, 0.05); }
+}
+.hero h1 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 1.0;
+  letter-spacing: -2px;
+  color: var(--charcoal);
+  margin: 0 0 24px;
+}
+.hero h1 .accent {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--lilac-deep) 20%, var(--peach-deep) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+  position: relative;
+}
+.hero h1 .lottie-inline {
+  width: 0.95em;
+  height: 0.95em;
+  display: inline-block;
+  vertical-align: -0.18em;
+  filter: drop-shadow(0 6px 18px rgba(247, 197, 160, 0.5));
+}
+.hero p.lede {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--charcoal-soft);
+  max-width: 520px;
+  margin: 0 0 36px;
+  font-weight: 500;
+}
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.hero-cta .btn-primary { padding: 16px 28px; font-size: 15px; }
+.hero-cta .btn-ghost { padding: 16px 24px; font-size: 15px; }
+.hero-stats {
+  display: flex;
+  gap: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+}
+.hero-stat .num {
+  font-family: var(--font-head);
+  font-size: 32px;
+  letter-spacing: -1px;
+  color: var(--charcoal);
+  display: block;
+  line-height: 1;
+}
+.hero-stat .lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--charcoal-mute);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+/* ─── Phone mockup ─── */
+.phone-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 720px;
+}
+.phone-bezel {
+  width: 360px;
+  height: 740px;
+  border-radius: 56px;
+  background: #0a0a0a;
+  padding: 12px;
+  box-shadow:
+    0 60px 120px rgba(166, 147, 209, 0.4),
+    0 30px 60px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+  transform: rotate(-4deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 2;
+}
+.phone-bezel:hover { transform: rotate(-2deg) translateY(-8px); }
+[data-theme="dark"] .phone-bezel {
+  box-shadow:
+    0 60px 120px rgba(166, 147, 209, 0.25),
+    0 30px 60px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+.phone-notch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 28px;
+  background: #0a0a0a;
+  border-radius: 14px;
+  z-index: 10;
+}
+.float-card {
+  position: absolute;
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 3;
+  animation: floatY 6s ease-in-out infinite;
+}
+.float-card.fc1 { top: 12%; left: -10%; animation-delay: 0s; }
+.float-card.fc2 { bottom: 18%; right: -8%; animation-delay: -2s; }
+.float-card.fc3 { bottom: 8%; left: 4%; animation-delay: -4s; }
+@keyframes floatY {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+.float-card .ico {
+  width: 38px; height: 38px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.float-card .lbl-sm {
+  font-size: 11px;
+  color: var(--charcoal-mute);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.float-card .val {
+  font-family: var(--font-head);
+  font-size: 18px;
+  color: var(--charcoal);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+/* ─── Trust strip ─── */
+.trust {
+  padding: 50px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bg);
+}
+.trust-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.trust-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--charcoal-mute);
+}
+.trust-logos { display: flex; gap: 50px; align-items: center; flex-wrap: wrap; }
+.trust-logos span {
+  font-family: var(--font-head);
+  font-size: 22px;
+  color: var(--charcoal-mute);
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+  transition: opacity 0.2s, color 0.2s;
+}
+.trust-logos span:hover { opacity: 1; color: var(--charcoal); }
+
+/* ─── Section base ─── */
+section { padding: 120px 0; position: relative; }
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+.section-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lilac-deep);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+.section-head h2 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -1.4px;
+  color: var(--charcoal);
+  margin: 0 0 18px;
+}
+.section-head p { font-size: 17px; line-height: 1.55; color: var(--charcoal-soft); margin: 0; }
+
+/* ─── Features bento ─── */
+.features { background: var(--bg-alt); }
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 220px;
+  gap: 18px;
+}
+.bento-card {
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: 28px;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 2px 12px rgba(26, 26, 31, 0.07), 0 1px 3px rgba(26, 26, 31, 0.04);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+.bento-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+[data-theme="dark"] .bento-card { box-shadow: none; }
+.bento-card h3 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--charcoal);
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+.bento-card p { font-size: 14px; color: var(--charcoal-soft); margin: 0; line-height: 1.5; }
+.b-large { grid-column: span 4; grid-row: span 2; }
+.b-tall { grid-column: span 2; grid-row: span 2; }
+.b-wide { grid-column: span 4; }
+.b-sm { grid-column: span 2; }
+.bento-card.b-large {
+  background: linear-gradient(135deg, #F4ECFB 0%, #FBEEE2 100%);
+  border: none;
+}
+[data-theme="dark"] .bento-card.b-large { background: linear-gradient(135deg, #2A1F3F 0%, #3B2532 100%); }
+.bento-card.gradient-mint {
+  background: linear-gradient(135deg, #E5F2EC 0%, #CDE7DD 100%);
+  border: none;
+}
+[data-theme="dark"] .bento-card.gradient-mint { background: linear-gradient(135deg, #1B2D27 0%, #234037 100%); }
+.bento-card.gradient-blush {
+  background: linear-gradient(135deg, #FBE6E9 0%, #F4C7CD 100%);
+  border: none;
+}
+[data-theme="dark"] .bento-card.gradient-blush { background: linear-gradient(135deg, #3A1E25 0%, #4A2832 100%); }
+.bento-card.dark-feature {
+  background: #1A1A1F;
+  color: #F4F0FA;
+}
+.bento-card.dark-feature h3 { color: #F4F0FA; }
+.bento-card.dark-feature p { color: #B5AFC4; }
+[data-theme="dark"] .bento-card.dark-feature {
+  background: #2C2040;
+  border-color: rgba(197, 180, 227, 0.15);
+}
+.feat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+[data-theme="dark"] .feat-icon { background: rgba(255, 255, 255, 0.1); }
+.bento-card.dark-feature .feat-icon { background: rgba(255, 255, 255, 0.1); color: #F4F0FA; }
+.breath-vis {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 200px;
+}
+.breath-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--lilac);
+  opacity: 0.5;
+  animation: breatheGrow 6s ease-in-out infinite;
+}
+.breath-ring.r2 { animation-delay: -2s; border-color: var(--peach); }
+.breath-ring.r3 { animation-delay: -4s; border-color: var(--mint); }
+@keyframes breatheGrow {
+  0%, 100% { transform: scale(0.6); opacity: 0.7; }
+  50% { transform: scale(1); opacity: 0.2; }
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 60px;
+  margin-top: auto;
+}
+.wave span {
+  display: block;
+  width: 4px;
+  background: var(--charcoal);
+  border-radius: 2px;
+  animation: waveAnim 1.4s ease-in-out infinite;
+}
+.bento-card.dark-feature .wave span { background: var(--peach); }
+@keyframes waveAnim {
+  0%, 100% { height: 20%; opacity: 0.4; }
+  50% { height: 100%; opacity: 1; }
+}
+.stat-ring { width: 110px; height: 110px; margin: 16px auto 0; }
+
+/* ─── How it works ─── */
+.how { background: var(--bg); }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 50px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: repeating-linear-gradient(to right, var(--hairline-strong) 0 6px, transparent 6px 12px);
+  z-index: 0;
+}
+.step {
+  position: relative;
+  padding: 36px 28px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  text-align: center;
+  z-index: 1;
+}
+.step-num {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lilac), var(--peach));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 26px;
+  margin: 0 auto 22px;
+  box-shadow: 0 10px 24px rgba(166, 147, 209, 0.5);
+}
+.step h3 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 22px;
+  margin: 0 0 8px;
+  color: var(--charcoal);
+}
+.step p { font-size: 14px; color: var(--charcoal-soft); margin: 0; line-height: 1.55; }
+
+/* ─── Showcase strip ─── */
+.showcase { background: var(--bg-alt); overflow: hidden; }
+.marquee {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.session-pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px 16px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.session-pill .swatch {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 18px;
+}
+.session-pill .stitle { font-weight: 700; font-size: 14px; color: var(--charcoal); }
+.session-pill .smeta { font-size: 12px; color: var(--charcoal-mute); }
+
+/* ─── Testimonials ─── */
+.testimonials { background: var(--bg); }
+.t-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.t-card {
+  padding: 32px 28px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.t-card.feat {
+  background: linear-gradient(135deg, var(--lilac) 0%, var(--peach) 100%);
+  border: none;
+  color: #fff;
+}
+.t-card.feat .t-quote, .t-card.feat .t-name { color: #fff; }
+.t-card.feat .t-role { color: rgba(255,255,255,0.85); }
+.t-stars { display: flex; gap: 2px; color: var(--peach-deep); }
+.t-card.feat .t-stars { color: #fff; }
+.t-quote {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--charcoal);
+  letter-spacing: -0.3px;
+  margin: 0;
+  flex: 1;
+}
+.t-author { display: flex; align-items: center; gap: 12px; }
+.t-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 16px;
+  color: var(--charcoal);
+}
+.t-card.feat .t-avatar { background: rgba(255,255,255,0.25); color: #fff; }
+.t-name { font-weight: 700; font-size: 14px; color: var(--charcoal); }
+.t-role { font-size: 12px; color: var(--charcoal-mute); margin-top: 2px; }
+
+/* ─── CTA ─── */
+.cta { padding: 100px 0; background: var(--bg); }
+.cta-card {
+  position: relative;
+  border-radius: var(--r-xl);
+  background: linear-gradient(135deg, #F4ECFB 0%, #FBEEE2 100%);
+  padding: 80px 60px;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+[data-theme="dark"] .cta-card { background: linear-gradient(135deg, #2A1F3F 0%, #3B2532 100%); }
+.cta-card::before, .cta-card::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.6;
+}
+.cta-card::before {
+  width: 320px; height: 320px;
+  background: var(--lilac);
+  top: -120px; left: -100px;
+}
+.cta-card::after {
+  width: 280px; height: 280px;
+  background: var(--peach);
+  bottom: -100px; right: -80px;
+}
+.cta-card > * { position: relative; z-index: 1; }
+.cta-card h2 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -1.4px;
+  color: var(--charcoal);
+  margin: 0 0 18px;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.cta-card p {
+  font-size: 17px;
+  color: var(--charcoal-soft);
+  max-width: 540px;
+  margin: 0 auto 36px;
+  line-height: 1.55;
+}
+.store-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.store-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  background: var(--charcoal);
+  color: var(--bg);
+  border: none;
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+.store-btn:hover { transform: translateY(-2px); }
+.store-btn .sm-lbl { font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.8px; }
+.store-btn .sm-name { font-family: var(--font-head); font-size: 18px; }
+
+/* ─── Footer ─── */
+footer {
+  padding: 80px 0 40px;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--hairline);
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid var(--hairline);
+}
+.foot-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--charcoal);
+  margin: 0 0 18px;
+}
+.foot-col ul {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.foot-col a { font-size: 14px; color: var(--charcoal-soft); transition: color 0.2s ease; }
+.foot-col a:hover { color: var(--charcoal); }
+.foot-tag { font-size: 14px; color: var(--charcoal-soft); line-height: 1.6; max-width: 320px; margin: 16px 0 0; }
+.foot-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 28px;
+  font-size: 13px;
+  color: var(--charcoal-mute);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ─── Pulsing breathe (phone preview) ─── */
+@keyframes breathe {
+  0%, 100% { transform: scale(0.7); opacity: 0.55; }
+  50% { transform: scale(1); opacity: 1; }
+}
+.breathe { animation: breathe 12s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: center; }
+
+/* ─── Mobile ─── */
+@media (max-width: 920px) {
+  .nav-links { display: none; }
+  .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+  .phone-stage { min-height: 600px; }
+  .phone-bezel { width: 300px; height: 620px; transform: rotate(-2deg); }
+  .float-card.fc1 { left: -4%; }
+  .float-card.fc2 { right: -4%; }
+  .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+  .b-large, .b-tall, .b-wide, .b-sm { grid-column: span 2; grid-row: span 1; }
+  .b-large { grid-row: span 2; }
+  .steps { grid-template-columns: 1fr; }
+  .steps::before { display: none; }
+  .t-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .cta-card { padding: 60px 28px; }
+  section { padding: 80px 0; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useRef } = React;
+
+const MORNING_JSON = {"v":"5.5.9","fr":30,"ip":0,"op":600,"w":200,"h":200,"nm":"morning","ddd":0,"assets":[],"layers":[{"ddd":0,"ind":1,"ty":4,"nm":"clouds","sr":1,"ks":{"o":{"a":0,"k":100,"ix":11},"r":{"a":0,"k":0,"ix":10},"p":{"a":0,"k":[89.95,115.1,0],"ix":2},"a":{"a":0,"k":[76.6,50.05,0],"ix":1},"s":{"a":0,"k":[100,100,100],"ix":6}},"ao":0,"shapes":[{"ty":"gr","it":[{"ind":0,"ty":"sh","ix":1,"ks":{"a":0,"k":{"i":[[0,18.8],[7.5,6.5],[0,1],[19.401,0],[0,-19.299],[-0.101,-0.299],[5.2,0],[0,-18.5],[-18,-0.599],[0,0],[0,0],[0,0]],"o":[[0,-10.601],[0.101,-1],[0,-19.299],[-19.4,0],[0,0.301],[-4.401,-2.199],[-18.5,0],[0,18.1],[0,0],[0,0],[0,0],[18.5,-0.799]],"v":[[65.25,14.8],[52.95,-11.801],[53.15,-14.801],[17.95,-49.8],[-17.25,-14.801],[-17.149,-13.801],[-31.75,-17.2],[-65.25,16.3],[-32.85,49.699],[-32.85,49.8],[31.75,49.8],[31.75,49.699]],"c":true},"ix":2},"nm":"p1","mn":"ADBE Vector Shape - Group","hd":false},{"ty":"fl","c":{"a":0,"k":[0.969,0.969,0.969,1],"ix":4},"o":{"a":0,"k":100,"ix":5},"r":1,"bm":0,"nm":"f1","mn":"ADBE Vector Graphic - Fill","hd":false},{"ty":"tr","p":{"a":0,"k":[65.5,50.05],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":0,"k":0,"ix":6},"o":{"a":0,"k":100,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"t"}],"nm":"g1","np":2,"cix":2,"bm":0,"ix":1,"mn":"ADBE Vector Group","hd":false},{"ty":"gr","it":[{"ind":0,"ty":"sh","ix":1,"ks":{"a":0,"k":{"i":[[0,18.3],[19.4,0],[0,-18.5],[0,0],[0,0]],"o":[[0,-18.4],[-19.4,0],[0,0],[0,0],[19.2,-0.3]],"v":[[35.2,0],[0,-33.4],[-35.2,0],[-35.2,33.4],[0.4,33.4]],"c":true},"ix":2},"nm":"p1","mn":"ADBE Vector Shape - Group","hd":false},{"ty":"fl","c":{"a":0,"k":[0.918,0.918,0.918,1],"ix":4},"o":{"a":0,"k":100,"ix":5},"r":1,"bm":0,"nm":"f1","mn":"ADBE Vector Graphic - Fill","hd":false},{"ty":"tr","p":{"a":0,"k":[117.75,66.451],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":0,"k":0,"ix":6},"o":{"a":0,"k":100,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"t"}],"nm":"g2","np":2,"cix":2,"bm":0,"ix":2,"mn":"ADBE Vector Group","hd":false}],"ip":0,"op":601,"st":0,"bm":0},{"ddd":0,"ind":2,"ty":4,"nm":"sun","sr":1,"ks":{"o":{"a":0,"k":100,"ix":11},"r":{"a":0,"k":0,"ix":10},"p":{"a":0,"k":[128.397,85.608,0],"ix":2},"a":{"a":0,"k":[37.356,37.368,0],"ix":1},"s":{"a":0,"k":[100,100,100],"ix":6}},"ao":0,"shapes":[{"ty":"gr","it":[{"ind":0,"ty":"sh","ix":1,"ks":{"a":0,"k":{"i":[[0,0],[-20.489,-0.009],[-0.009,20.49],[0,0],[20.49,0.003],[0.003,-20.49]],"o":[[-0.009,20.49],[20.49,0.009],[0,0],[0.003,-20.49],[-20.49,-0.004],[0,0]],"v":[[-37.097,-0.008],[-0.013,37.109],[37.103,0.025],[37.103,-0.008],[0.009,-37.113],[-37.097,-0.02]],"c":true},"ix":2},"nm":"p1","mn":"ADBE Vector Shape - Group","hd":false},{"ty":"fl","c":{"a":0,"k":[0.929,0.663,0.082,1],"ix":4},"o":{"a":0,"k":100,"ix":5},"r":1,"bm":0,"nm":"f1","mn":"ADBE Vector Graphic - Fill","hd":false},{"ty":"tr","p":{"a":0,"k":[37.356,37.368],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":0,"k":0,"ix":6},"o":{"a":0,"k":100,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"t"}],"nm":"g1","np":2,"cix":2,"bm":0,"ix":1,"mn":"ADBE Vector Group","hd":false}],"ip":0,"op":601,"st":0,"bm":0},{"ddd":0,"ind":3,"ty":4,"nm":"rays","sr":1,"ks":{"o":{"a":0,"k":100,"ix":11},"r":{"a":1,"k":[{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":0,"s":[0]},{"t":600,"s":[360]}],"ix":10},"p":{"a":0,"k":[128.449,85.6,0],"ix":2},"a":{"a":0,"k":[58.9,61.35,0],"ix":1},"s":{"a":0,"k":[100,100,100],"ix":6}},"ao":0,"shapes":[{"ty":"gr","it":[{"ind":0,"ty":"sh","ix":1,"ks":{"a":0,"k":{"i":[[1.3,1],[-0.901,1.3],[0,0],[-1.299,-0.9],[0.9,-1.3],[0,0]],"o":[[-1.301,-1],[0,0],[1,-1.3],[1.3,1],[0,0],[-1,1.3]],"v":[[27.951,-38.5],[27.251,-42.7],[31.65,-48.7],[35.85,-49.4],[36.551,-45.2],[32.15,-39.2]],"c":true},"ix":2},"nm":"p1","mn":"ADBE Vector Shape - Group","hd":false},{"ind":1,"ty":"sh","ix":2,"ks":{"a":0,"k":{"i":[[0.5,1.6],[-1.5,0.5],[0,0],[-0.5,-1.5],[1.5,-0.5],[0,0]],"o":[[-0.5,-1.6],[0,0],[1.599,-0.5],[0.5,1.6],[0,0],[-1.6,0.5]],"v":[[45.251,-14.7],[47.15,-18.5],[54.251,-20.8],[58.051,-18.9],[56.15,-15.1],[49.051,-12.8]],"c":true},"ix":2},"nm":"p2","mn":"ADBE Vector Shape - Group","hd":false},{"ind":2,"ty":"sh","ix":3,"ks":{"a":0,"k":{"i":[[-0.5,1.6],[-1.6,-0.6],[0,0],[0.599,-1.6],[1.599,0.6],[0,0]],"o":[[0.5,-1.6],[0,0],[1.601,0.5],[-0.5,1.6],[0,0],[-1.599,-0.5]],"v":[[45.251,14.7],[49.051,12.8],[56.15,15.1],[58.051,18.9],[54.251,20.8],[47.15,18.5]],"c":true},"ix":2},"nm":"p3","mn":"ADBE Vector Shape - Group","hd":false},{"ind":3,"ty":"sh","ix":4,"ks":{"a":0,"k":{"i":[[-1.4,1],[-0.899,-1.4],[0,0],[1.401,-0.9],[0.901,1.4],[0,0]],"o":[[1.3,-1],[0,0],[1,1.3],[-1.299,1],[0,0],[-1,-1.3]],"v":[[27.951,38.5],[32.15,39.2],[36.551,45.2],[35.85,49.4],[31.65,48.7],[27.251,42.7]],"c":true},"ix":2},"nm":"p4","mn":"ADBE Vector Shape - Group","hd":false},{"ind":4,"ty":"sh","ix":5,"ks":{"a":0,"k":{"i":[[-1.7,0],[0,-1.6],[0,0],[1.6,0],[0,1.6],[0,0]],"o":[[1.699,0],[0,0],[0,1.7],[-1.7,0],[0,0],[0,-1.7]],"v":[[-0.049,47.6],[2.951,50.6],[2.951,58.1],[-0.049,61.1],[-3.049,58.1],[-3.049,50.6]],"c":true},"ix":2},"nm":"p5","mn":"ADBE Vector Shape - Group","hd":false},{"ind":5,"ty":"sh","ix":6,"ks":{"a":0,"k":{"i":[[-1.3,-1],[0.901,-1.3],[0,0],[1.299,0.9],[-0.899,1.3],[0,0]],"o":[[1.3,1],[0,0],[-1,1.3],[-1.3,-1],[0,0],[1,-1.4]],"v":[[-28.049,38.5],[-27.35,42.7],[-31.749,48.7],[-35.949,49.4],[-36.65,45.2],[-32.249,39.2]],"c":true},"ix":2},"nm":"p6","mn":"ADBE Vector Shape - Group","hd":false},{"ind":6,"ty":"sh","ix":7,"ks":{"a":0,"k":{"i":[[-0.5,-1.6],[1.5,-0.5],[0,0],[0.5,1.5],[-1.5,0.5],[0,0]],"o":[[0.5,1.6],[0,0],[-1.6,0.5],[-0.5,-1.6],[0,0],[1.601,-0.6]],"v":[[-45.349,14.7],[-47.249,18.5],[-54.349,20.8],[-58.15,18.9],[-56.249,15.1],[-49.15,12.8]],"c":true},"ix":2},"nm":"p7","mn":"ADBE Vector Shape - Group","hd":false},{"ind":7,"ty":"sh","ix":8,"ks":{"a":0,"k":{"i":[[0.641,-1.597],[1.512,0.696],[0,0],[-0.695,1.512],[-1.512,-0.695],[0,0]],"o":[[-0.558,1.542],[0,0],[-1.543,-0.558],[0.558,-1.542],[0,0],[1.543,0.557]],"v":[[-44.187,-14.327],[-48.104,-12.657],[-55.041,-15.347],[-56.712,-19.264],[-52.795,-20.934],[-45.858,-18.244]],"c":true},"ix":2},"nm":"p8","mn":"ADBE Vector Shape - Group","hd":false},{"ind":8,"ty":"sh","ix":9,"ks":{"a":0,"k":{"i":[[1.399,-1],[0.9,1.4],[0,0],[-1.4,0.9],[-0.901,-1.4],[0,0]],"o":[[-1.3,1],[0,0],[-1,-1.3],[1.299,-1],[0,0],[1,1.3]],"v":[[-28.049,-38.5],[-32.249,-39.2],[-36.65,-45.2],[-35.949,-49.4],[-31.749,-48.7],[-27.35,-42.7]],"c":true},"ix":2},"nm":"p9","mn":"ADBE Vector Shape - Group","hd":false},{"ind":9,"ty":"sh","ix":10,"ks":{"a":0,"k":{"i":[[1.699,0],[0,1.6],[0,0],[-1.601,0],[0,-1.6],[0,0]],"o":[[-1.7,0],[0,0],[0,-1.7],[1.699,0],[0,0],[0,1.6]],"v":[[-0.049,-47.6],[-3.049,-50.6],[-3.049,-58.1],[-0.049,-61.1],[2.951,-58.1],[2.951,-50.6]],"c":true},"ix":2},"nm":"p10","mn":"ADBE Vector Shape - Group","hd":false},{"ty":"mm","mm":1,"nm":"mp","mn":"ADBE Vector Filter - Merge","hd":false},{"ty":"fl","c":{"a":0,"k":[0.929,0.663,0.082,1],"ix":4},"o":{"a":0,"k":100,"ix":5},"r":1,"bm":0,"nm":"f1","mn":"ADBE Vector Graphic - Fill","hd":false},{"ty":"tr","p":{"a":0,"k":[58.9,61.35],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":0,"k":0,"ix":6},"o":{"a":0,"k":100,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"t"}],"nm":"g1","np":12,"cix":2,"bm":0,"ix":1,"mn":"ADBE Vector Group","hd":false}],"ip":0,"op":601,"st":0,"bm":0}],"markers":[]};
+
+// ─────────────────────────────────────────────────────────────
+// Phone preview (embedded app screen)
+// ─────────────────────────────────────────────────────────────
+const PHONE_TOKENS = {
+  lilac: '#C5B4E3', lilacDeep: '#A693D1',
+  peach: '#F7C5A0', peachDeep: '#E8A87C',
+  mint: '#B8DDD0', blush: '#F4C7CD', sky: '#BCD4E6',
+  charcoal: '#333333', charcoalSoft: '#5C5965', charcoalMute: '#8E8A99',
+};
+const PFH = "'DM Serif Display', Georgia, serif";
+const PFB = "'Quicksand', system-ui, sans-serif";
+
+function MiniRing({ size = 60, stroke = 5, value = 0, color }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const [v, setV] = useState(0);
+  useEffect(() => { const t = setTimeout(() => setV(value), 200); return () => clearTimeout(t); }, [value]);
+  const offset = c - (v / 100) * c;
+  return (
+    <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
+      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={`${color}26`} strokeWidth={stroke} strokeLinecap="round" />
+      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round"
+        strokeDasharray={c} strokeDashoffset={offset}
+        style={{ transition: 'stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1)' }} />
+    </svg>
+  );
+}
+
+function PhoneApp() {
+  const [phase, setPhase] = useState('In');
+  const [active, setActive] = useState(true);
+
+  useEffect(() => {
+    if (!active) return;
+    const tl = [{ p: 'Inhale', d: 4000 }, { p: 'Hold', d: 2000 }, { p: 'Exhale', d: 4000 }, { p: 'Rest', d: 2000 }];
+    let i = 0, alive = true;
+    function step() {
+      if (!alive) return;
+      setPhase(tl[i].p);
+      const d = tl[i].d;
+      i = (i + 1) % tl.length;
+      setTimeout(step, d);
+    }
+    step();
+    return () => { alive = false; };
+  }, [active]);
+
+  const rings = [
+    { label: 'Mindful', detail: '12 / 20 min', value: 60, color: PHONE_TOKENS.lilacDeep },
+    { label: 'Breathe', detail: '4 / 5 sets', value: 80, color: PHONE_TOKENS.peachDeep },
+    { label: 'Sleep', detail: '7.4 / 8 hr', value: 92, color: '#7AB8A0' },
+  ];
+
+  const sessions = [
+    { title: 'Morning sunrise', duration: 10, category: 'Calm', bg: '#EFE9F7', tag: PHONE_TOKENS.lilacDeep },
+    { title: 'Drift to sleep', duration: 25, category: 'Sleep', bg: '#E8EEF5', tag: '#6E94B5' },
+  ];
+
+  return (
+    <div style={{
+      width: '100%', height: '100%',
+      background: 'linear-gradient(180deg, #FFFFFF 0%, #F5EFFB 55%, #EFE6F8 100%)',
+      fontFamily: PFB, color: PHONE_TOKENS.charcoal,
+      position: 'relative', overflow: 'hidden', paddingTop: 56,
+    }}>
+      <div style={{ position: 'absolute', width: 200, height: 200, top: -50, right: -70, background: PHONE_TOKENS.peach, opacity: 0.2, borderRadius: '50%', filter: 'blur(40px)' }} />
+      <div style={{ position: 'absolute', width: 240, height: 240, top: 220, left: -80, background: PHONE_TOKENS.lilac, opacity: 0.25, borderRadius: '50%', filter: 'blur(45px)' }} />
+
+      <div style={{ position: 'relative', padding: '12px 22px 0' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+          <div style={{ width: 32, height: 32, borderRadius: '50%', background: `linear-gradient(135deg, ${PHONE_TOKENS.lilac}, ${PHONE_TOKENS.peach})`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(166,147,209,0.4)' }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3c2 3 4 5 4 9a4 4 0 1 1-8 0c0-4 2-6 4-9z" />
+              <path d="M12 12v9" opacity="0.6" />
+            </svg>
+          </div>
+          <div style={{ fontSize: 11, color: PHONE_TOKENS.charcoalMute, fontWeight: 600 }}>Tuesday, May 5</div>
+        </div>
+        <h1 style={{ fontFamily: PFH, fontWeight: 400, fontSize: 26, lineHeight: 1.1, color: PHONE_TOKENS.charcoal, margin: '0 0 4px', letterSpacing: -0.4, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <span>Good morning,</span>
+          <span ref={(el) => {
+            if (!el || el.dataset.lottieMounted || !window.lottie) return;
+            el.dataset.lottieMounted = '1';
+            window.lottie.loadAnimation({
+              container: el, renderer: 'svg', loop: true, autoplay: true,
+              animationData: MORNING_JSON,
+            });
+          }} style={{ width: 36, height: 36, display: 'inline-block', filter: 'drop-shadow(0 4px 10px rgba(247,197,160,0.5))' }} aria-hidden="true" />
+          <span style={{ width: '100%' }}>Supun</span>
+        </h1>
+        <p style={{ fontSize: 12, color: PHONE_TOKENS.charcoalSoft, margin: 0, fontWeight: 500 }}>Take a deep breath. Today is yours.</p>
+      </div>
+
+      <div style={{ position: 'relative', margin: '18px 22px 0', borderRadius: 22, background: 'linear-gradient(135deg, rgba(197,180,227,0.16), rgba(247,197,160,0.16))', padding: 14, border: '1px solid rgba(255,255,255,0.6)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+          <div>
+            <div style={{ fontSize: 10, fontWeight: 700, color: PHONE_TOKENS.charcoalMute, textTransform: 'uppercase', letterSpacing: 0.8 }}>Today's progress</div>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginTop: 2 }}>
+              <span style={{ fontFamily: PFH, fontSize: 22, color: PHONE_TOKENS.charcoal, lineHeight: 1 }}>12</span>
+              <span style={{ fontSize: 11, color: PHONE_TOKENS.charcoalSoft, fontWeight: 700 }}>day streak</span>
+            </div>
+          </div>
+          <div style={{ padding: '6px 10px', borderRadius: 999, background: 'rgba(255,255,255,0.7)', color: PHONE_TOKENS.peachDeep, fontSize: 11, fontWeight: 700 }}>🔥 On fire</div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+          {rings.map((r, i) => (
+            <div key={i} style={{ background: 'rgba(255,255,255,0.7)', borderRadius: 16, padding: '10px 6px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+              <div style={{ position: 'relative', width: 60, height: 60, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <MiniRing size={60} stroke={5} value={r.value} color={r.color} />
+                <span style={{ position: 'absolute', fontFamily: PFH, fontSize: 13, color: PHONE_TOKENS.charcoal }}>{r.value}<span style={{ fontSize: 8, color: PHONE_TOKENS.charcoalMute }}>%</span></span>
+              </div>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontSize: 10, fontWeight: 700, color: PHONE_TOKENS.charcoal }}>{r.label}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ position: 'relative', margin: '14px 22px 0', borderRadius: 22, background: `linear-gradient(160deg, ${PHONE_TOKENS.sky} 0%, ${PHONE_TOKENS.lilac} 60%, ${PHONE_TOKENS.peach} 110%)`, padding: '18px 16px', overflow: 'hidden', minHeight: 130, boxShadow: '0 12px 28px rgba(166,147,209,0.28)' }}>
+        <div style={{ position: 'absolute', width: 120, height: 120, top: -30, right: -20, background: 'rgba(255,255,255,0.35)', borderRadius: '50%', filter: 'blur(24px)' }} />
+        <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between' }}>
+          <div>
+            <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: 1, color: 'rgba(255,255,255,0.85)', textTransform: 'uppercase' }}>Live session</div>
+            <div style={{ fontFamily: PFH, fontSize: 18, color: '#fff', marginTop: 3, lineHeight: 1.2 }}>{phase}...</div>
+            <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.85)', marginTop: 4, fontWeight: 500 }}>Box breathing · 1 min</div>
+          </div>
+          <button onClick={() => setActive(a => !a)} style={{ border: 'none', cursor: 'pointer', padding: '6px 10px', borderRadius: 999, background: 'rgba(255,255,255,0.95)', color: PHONE_TOKENS.charcoal, fontWeight: 700, fontSize: 10, height: 24, alignSelf: 'flex-start' }}>
+            {active ? '❚❚' : '▶'}
+          </button>
+        </div>
+        <div style={{ position: 'absolute', bottom: -60, right: -20, width: 160, height: 160, pointerEvents: 'none' }}>
+          <div className={active ? 'breathe' : ''} style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%, rgba(255,255,255,0.95), rgba(255,255,255,0.25) 60%, rgba(255,255,255,0) 75%)' }} />
+        </div>
+      </div>
+
+      <div style={{ padding: '14px 22px 0' }}>
+        <div style={{ fontFamily: PFH, fontSize: 18, color: PHONE_TOKENS.charcoal, letterSpacing: -0.2 }}>For you, today</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 }}>
+          {sessions.map((s, i) => (
+            <div key={i} style={{ background: s.bg, borderRadius: 18, padding: 12, minHeight: 110, position: 'relative', overflow: 'hidden', boxShadow: '0 6px 16px rgba(51,51,51,0.05)' }}>
+              <div style={{ display: 'inline-flex', padding: '3px 8px', borderRadius: 999, background: 'rgba(255,255,255,0.7)', fontSize: 8, fontWeight: 700, color: s.tag, textTransform: 'uppercase', letterSpacing: 0.6 }}>● {s.category}</div>
+              <div style={{ fontFamily: PFH, fontSize: 14, color: PHONE_TOKENS.charcoal, marginTop: 28, lineHeight: 1.15 }}>{s.title}</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}>
+                <span style={{ fontSize: 10, fontWeight: 700, color: PHONE_TOKENS.charcoalSoft }}>{s.duration} min</span>
+                <div style={{ width: 22, height: 22, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 8, color: PHONE_TOKENS.charcoal, boxShadow: '0 2px 8px rgba(51,51,51,0.1)' }}>▶</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ position: 'absolute', bottom: 14, left: 14, right: 14, background: '#fff', borderRadius: 22, padding: '8px 10px', display: 'flex', justifyContent: 'space-around', boxShadow: '0 10px 24px rgba(51,51,51,0.1), 0 0 0 1px rgba(51,51,51,0.04)' }}>
+        {[
+          { label: 'Home', active: true, icon: 'M3 11.5 12 4l9 7.5 M5 10v9h5v-6h4v6h5v-9' },
+          { label: 'Meditate', icon: 'M12 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4 M5 19c0-3 3-5 7-5s7 2 7 5' },
+          { label: 'Insights', icon: 'M5 19V11M12 19V5M19 19v-6' },
+          { label: 'You', icon: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M5 20c1.2-3 4-4 7-4s5.8 1 7 4' },
+        ].map((it, i) => (
+          <div key={i} style={{ padding: '6px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, color: it.active ? PHONE_TOKENS.lilacDeep : PHONE_TOKENS.charcoalMute }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d={it.icon} />
+            </svg>
+            <span style={{ fontSize: 8, fontWeight: 700 }}>{it.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Reveal on scroll
+// ─────────────────────────────────────────────────────────────
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const revealIfVisible = (el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) { el.classList.add('in'); return true; }
+      return false;
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => { if (!revealIfVisible(el)) io.observe(el); });
+    const timer = setTimeout(() => {
+      document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in'));
+    }, 1200);
+    return () => { io.disconnect(); clearTimeout(timer); };
+  }, []);
+}
+
+// ─────────────────────────────────────────────────────────────
+// Theme
+// ─────────────────────────────────────────────────────────────
+function useTheme() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('serenity-theme');
+      if (saved) return saved;
+    } catch (_) {}
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('serenity-theme', theme); } catch (_) {}
+  }, [theme]);
+  return [theme, setTheme];
+}
+
+// ─────────────────────────────────────────────────────────────
+// Nav
+// ─────────────────────────────────────────────────────────────
+function Nav({ theme, setTheme }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return (
+    <nav className={`nav${scrolled ? ' scrolled' : ''}`}>
+      <div className="container nav-inner">
+        <a href="#" className="logo">
+          <span className="logo-mark">S</span>
+          Serenity
+        </a>
+        <div className="nav-links">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#stories">Stories</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div className="nav-actions">
+          <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">
+            <span className="sun">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            </span>
+            <span className="moon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
+          </button>
+          <a href="#pricing" className="btn btn-primary">Get the app</a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Hero
+// ─────────────────────────────────────────────────────────────
+function Hero() {
+  return (
+    <section className="hero">
+      <div className="hero-blob b1" />
+      <div className="hero-blob b2" />
+      <div className="container hero-grid">
+        <div className="hero-text">
+          <div className="eyebrow reveal">
+            <span className="dot" />
+            <span>Now in iOS 26 &amp; Android 16</span>
+          </div>
+          <h1 className="reveal delay-1">
+            Your daily<br />
+            <span className="accent">sanctuary,</span><br />
+            now in your pocket.
+          </h1>
+          <p className="lede reveal delay-2">
+            Serenity blends meditation, breathwork and sleep into a single soft, intuitive
+            ritual — guiding you back to yourself, one breath at a time.
+          </p>
+          <div className="hero-cta reveal delay-3">
+            <a href="#pricing" className="btn btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l11-6.5a1 1 0 0 0 0-1.7l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+              Start 7 days free
+            </a>
+            <a href="#how" className="btn btn-ghost">
+              Watch the story
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div className="hero-stats reveal delay-4">
+            <div className="hero-stat"><span className="num">100K+</span><span className="lbl">Members</span></div>
+            <div className="hero-stat"><span className="num">4.9★</span><span className="lbl">App Store</span></div>
+            <div className="hero-stat"><span className="num">800+</span><span className="lbl">Sessions</span></div>
+          </div>
+        </div>
+
+        <div className="phone-stage reveal delay-2">
+          <div className="phone-bezel">
+            <div className="phone-notch" />
+            <div className="phone-screen"><PhoneApp /></div>
+          </div>
+
+          <div className="float-card fc1 reveal delay-3">
+            <div className="ico" style={{ background: '#EFE9F7' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A693D1" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c1 3-2 4-2 7a2.5 2.5 0 0 0 5 0c0-1-.5-2-.5-2 2 1 4 3.5 4 7a6.5 6.5 0 1 1-13 0c0-4 3-6 4-8 1-1.5 2-3 2.5-4Z"/></svg>
+            </div>
+            <div><div className="lbl-sm">Streak</div><div className="val">12 days 🔥</div></div>
+          </div>
+
+          <div className="float-card fc2 reveal delay-4">
+            <div className="ico" style={{ background: '#FFF1E6' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8A87C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div><div className="lbl-sm">Today</div><div className="val">22 min calm</div></div>
+          </div>
+
+          <div className="float-card fc3 reveal delay-5">
+            <div className="ico" style={{ background: '#E8F2EE' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C9986" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div><div className="lbl-sm">Mood</div><div className="val">Calm 😌</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Trust strip
+// ─────────────────────────────────────────────────────────────
+function Trust() {
+  return (
+    <section className="trust" style={{ padding: 0 }}>
+      <div className="container trust-inner reveal">
+        <div className="trust-label">As seen in</div>
+        <div className="trust-logos">
+          <span style={{ fontStyle: 'italic' }}>The New York Times</span>
+          <span style={{ letterSpacing: 4, fontWeight: 700 }}>VOGUE</span>
+          <span>Forbes</span>
+          <span style={{ fontStyle: 'italic' }}>Wired</span>
+          <span style={{ fontWeight: 700, letterSpacing: 1 }}>FAST CO.</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Features bento
+// ─────────────────────────────────────────────────────────────
+function Features() {
+  return (
+    <section className="features" id="features">
+      <div className="container">
+        <div className="section-head reveal">
+          <div className="section-tag">What's inside</div>
+          <h2>A complete sanctuary,<br />in your pocket.</h2>
+          <p>Every feature is crafted to feel like a deep exhale — not another app fighting for your attention.</p>
+        </div>
+
+        <div className="bento">
+          <div className="bento-card b-large reveal">
+            <div>
+              <div className="feat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="11"/></svg>
+              </div>
+              <h3>Guided breathwork that adapts to you.</h3>
+              <p>Box, 4-7-8, alternate nostril — five techniques with a soft pulsing visual that matches your pace.</p>
+            </div>
+            <div className="breath-vis">
+              <div className="breath-ring" /><div className="breath-ring r2" /><div className="breath-ring r3" />
+            </div>
+          </div>
+
+          <div className="bento-card b-tall gradient-mint reveal delay-1">
+            <div className="feat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>
+            </div>
+            <div>
+              <h3>Insights that stay gentle.</h3>
+              <p>Track streaks, mood and minutes — without the guilt-trip of a fitness tracker.</p>
+            </div>
+            <div className="stat-ring">
+              <svg viewBox="0 0 110 110" width="110" height="110">
+                <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth="8"/>
+                <circle cx="55" cy="55" r="46" fill="none" stroke="#5C9986" strokeWidth="8" strokeLinecap="round"
+                  strokeDasharray="289" strokeDashoffset="58" transform="rotate(-90 55 55)"/>
+                <text x="55" y="58" textAnchor="middle" fontFamily="DM Serif Display" fontSize="22" fill="currentColor">80%</text>
+              </svg>
+            </div>
+          </div>
+
+          <div className="bento-card b-sm gradient-blush reveal delay-2">
+            <div className="feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <h3>Sleep stories.</h3>
+            <p>Drift off to softly-narrated tales by acclaimed voices.</p>
+          </div>
+
+          <div className="bento-card b-sm reveal delay-3">
+            <div className="feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.34 6.34l1.42 1.42M16.24 16.24l1.42 1.42M6.34 17.66l1.42-1.42M16.24 7.76l1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <h3>Morning rituals.</h3>
+            <p>A 5-minute reset to start the day grounded.</p>
+          </div>
+
+          <div className="bento-card b-wide dark-feature reveal delay-1">
+            <div>
+              <div className="feat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V6l4 2V4l8 4-8 4v-2l-4-2"/></svg>
+              </div>
+              <h3>800+ original soundscapes.</h3>
+              <p>From rainfall in Kyoto to the hum of a quiet library — all recorded in lossless audio.</p>
+            </div>
+            <div className="wave">
+              {Array.from({ length: 30 }).map((_, i) => (
+                <span key={i} style={{ animationDelay: `${i * 0.05}s` }} />
+              ))}
+            </div>
+          </div>
+
+          <div className="bento-card b-sm reveal delay-2">
+            <div className="feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="3.4"/><path d="M5 20c1.2-3 4-4 7-4s5.8 1 7 4"/></svg>
+            </div>
+            <h3>For kids &amp; families.</h3>
+            <p>Bedtime breathing, stories and gentle yoga.</p>
+          </div>
+
+          <div className="bento-card b-sm reveal delay-3">
+            <div className="feat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Real teachers.</h3>
+            <p>Sessions led by certified mindfulness coaches.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// How it works
+// ─────────────────────────────────────────────────────────────
+function HowItWorks() {
+  const steps = [
+    { n: '01', title: 'Tell us how you feel', body: 'A 30-second mood check-in shapes your day.' },
+    { n: '02', title: 'Pick your moment', body: 'Morning, midday, evening or sleep — find the right session.' },
+    { n: '03', title: 'Settle in', body: 'Gentle voice, soft visuals, no ads. Ever.' },
+  ];
+  return (
+    <section className="how" id="how">
+      <div className="container">
+        <div className="section-head reveal">
+          <div className="section-tag">How it works</div>
+          <h2>Three breaths from now,<br />you'll feel different.</h2>
+          <p>Designed for the moments your mind needs to land. No setup, no streaks-shaming, no guilt.</p>
+        </div>
+        <div className="steps">
+          {steps.map((s, i) => (
+            <div key={i} className={`step reveal delay-${i + 1}`}>
+              <div className="step-num">{s.n}</div>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Showcase marquee
+// ─────────────────────────────────────────────────────────────
+function Showcase() {
+  const sessions = [
+    { title: 'Sunrise meditation', meta: '10 min · Calm', col: '#A693D1', icon: '☀' },
+    { title: 'Drift to sleep', meta: '25 min · Sleep', col: '#6E94B5', icon: '☾' },
+    { title: 'Anxiety relief', meta: '8 min · Calm', col: '#5C9986', icon: '✿' },
+    { title: 'Focus flow', meta: '15 min · Work', col: '#E8A87C', icon: '◎' },
+    { title: 'Forest sounds', meta: '60 min · Nature', col: '#7AB8A0', icon: '✺' },
+    { title: 'Gratitude reflection', meta: '5 min · Joy', col: '#C58993', icon: '♡' },
+    { title: 'Body scan', meta: '20 min · Restore', col: '#A693D1', icon: '◯' },
+    { title: 'Loving-kindness', meta: '12 min · Heart', col: '#E8A87C', icon: '♢' },
+  ];
+  const all = [...sessions, ...sessions];
+  return (
+    <section className="showcase">
+      <div className="container">
+        <div className="section-head reveal">
+          <div className="section-tag">The library</div>
+          <h2>Find a session<br />for any kind of day.</h2>
+          <p>800+ guided practices, sleep stories, soundscapes and breathwork — fresh content every week.</p>
+        </div>
+      </div>
+      <div className="marquee">
+        {all.map((s, i) => (
+          <div key={i} className="session-pill">
+            <div className="swatch" style={{ background: s.col }}>{s.icon}</div>
+            <div>
+              <div className="stitle">{s.title}</div>
+              <div className="smeta">{s.meta}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Testimonials
+// ─────────────────────────────────────────────────────────────
+function Testimonials() {
+  const quotes = [
+    { text: 'I used to scroll my phone in bed. Now I open Serenity and actually fall asleep.', name: 'Maya R.', role: 'Designer, Brooklyn', initial: 'M' },
+    { text: "The breathing widget alone changed my mornings. Six months in, my anxiety is the lowest it's been in years.", name: 'David K.', role: 'Engineer, Berlin', initial: 'D', feat: true },
+    { text: "Finally a meditation app that doesn't feel like a cult or a productivity tool. Just calm, gently delivered.", name: 'Aisha P.', role: 'Therapist, Mumbai', initial: 'A' },
+  ];
+  return (
+    <section className="testimonials" id="stories">
+      <div className="container">
+        <div className="section-head reveal">
+          <div className="section-tag">Stories</div>
+          <h2>Loved by 100K+<br />quiet minds.</h2>
+          <p>Real members, real changes — in their own words.</p>
+        </div>
+        <div className="t-grid">
+          {quotes.map((q, i) => (
+            <div key={i} className={`t-card${q.feat ? ' feat' : ''} reveal delay-${i + 1}`}>
+              <div className="t-stars">
+                {Array.from({ length: 5 }).map((_, j) => (
+                  <svg key={j} width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                ))}
+              </div>
+              <p className="t-quote">"{q.text}"</p>
+              <div className="t-author">
+                <div className="t-avatar">{q.initial}</div>
+                <div>
+                  <div className="t-name">{q.name}</div>
+                  <div className="t-role">{q.role}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// CTA
+// ─────────────────────────────────────────────────────────────
+function CTA() {
+  return (
+    <section className="cta" id="pricing">
+      <div className="container">
+        <div className="cta-card reveal">
+          <div className="section-tag" style={{ background: 'rgba(255,255,255,0.4)' }}>Get started</div>
+          <h2>Your calmer self is<br />one download away.</h2>
+          <p>Start with 7 days free. No ads, no upsells, no pressure. Cancel any time, with grace.</p>
+          <div className="store-row">
+            <a href="#" className="store-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+              <div>
+                <div className="sm-lbl">Download on the</div>
+                <div className="sm-name">App Store</div>
+              </div>
+            </a>
+            <a href="#" className="store-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.85c-.36.39-.55.92-.55 1.47v15.36c0 .55.19 1.08.55 1.47l8.05-8.15L3.6 2.85zM14.5 14.69l-2.85-2.69 2.85-2.69 3.41 1.95c1.04.59 1.04 1.79 0 2.38l-3.41 1.95v.1zm-1.13-3.79l-9.16 9.13c.35.06.74-.01 1.09-.21l9.42-5.36-1.35-3.56zm0-1.8l1.35-3.56-9.42-5.36c-.35-.2-.74-.27-1.09-.21l9.16 9.13z"/></svg>
+              <div>
+                <div className="sm-lbl">Get it on</div>
+                <div className="sm-name">Google Play</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Footer
+// ─────────────────────────────────────────────────────────────
+function Footer() {
+  return (
+    <footer>
+      <div className="container">
+        <div className="foot-grid">
+          <div>
+            <a href="#" className="logo"><span className="logo-mark">S</span>Serenity</a>
+            <p className="foot-tag">A daily sanctuary for your mind. Crafted with care in Colombo, San Francisco &amp; Berlin.</p>
+          </div>
+          <div className="foot-col">
+            <h4>App</h4>
+            <ul>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#">For teams</a></li>
+              <li><a href="#">For schools</a></li>
+            </ul>
+          </div>
+          <div className="foot-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div className="foot-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Research</a></li>
+              <li><a href="#">Help center</a></li>
+              <li><a href="#">Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="foot-bot">
+          <div>© 2026 Serenity Wellness, Inc. All rights reserved.</div>
+          <div>Made with quiet intention 🌱</div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// App root
+// ─────────────────────────────────────────────────────────────
+function App() {
+  const [theme, setTheme] = useTheme();
+  useReveal();
+  return (
+    <>
+      <Nav theme={theme} setTheme={setTheme} />
+      <Hero />
+      <Trust />
+      <Features />
+      <HowItWorks />
+      <Showcase />
+      <Testimonials />
+      <CTA />
+      <Footer />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

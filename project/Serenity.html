@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Serenity — Wellness & Meditation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    min-height: 100%;
+    font-family: 'Quicksand', system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 800px at 20% 10%, #F4ECFB 0%, transparent 60%),
+      radial-gradient(1000px 600px at 80% 80%, #FBEEE2 0%, transparent 60%),
+      linear-gradient(180deg, #FBF7FF 0%, #EFE6F8 100%);
+    color: #333;
+    min-height: 100vh;
+  }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; }
+
+  .hide-scroll::-webkit-scrollbar { display: none; }
+
+  /* Fade-in entrance — JS-driven via .is-in class added after mount */
+  .fade-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fade-in.pre-in {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .delay-1 { transition-delay: 0.12s; }
+  .delay-2 { transition-delay: 0.24s; }
+  .delay-3 { transition-delay: 0.36s; }
+  .delay-4 { transition-delay: 0.48s; }
+
+  /* Pulsing breathing circle */
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.7); opacity: 0.55; }
+    50% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes breatheInner {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.85); }
+    50% { transform: translate(-50%, -50%) scale(1.15); }
+  }
+  .breathe { animation: breathe 12s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: center; }
+  .breathe-inner { animation: breatheInner 12s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+  .stage {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 20px;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="serenity-app.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+  const { useState, useEffect } = React;
+
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "name": "Supun",
+    "hour": 21,
+    "accentMode": "lilac-peach"
+  }/*EDITMODE-END*/;
+
+  function Root() {
+    const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+    return (
+      <div className="stage">
+        <IOSDevice width={402} height={874} title="Serenity" showStatusBar={true}>
+          <SerenityApp tweaks={tweaks} />
+        </IOSDevice>
+
+        <TweaksPanel title="Tweaks">
+          <TweakSection title="Greeting">
+            <TweakText label="Name" value={tweaks.name} onChange={v => setTweak('name', v)} />
+            <TweakSlider label="Hour of day" min={0} max={23} step={1} value={tweaks.hour} onChange={v => setTweak('hour', v)} suffix=":00" />
+          </TweakSection>
+        </TweaksPanel>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<Root />);
+</script>
+</body>
+</html>

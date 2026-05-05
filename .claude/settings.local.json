@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Copy-Item *)",
+      "PowerShell(Copy-Item *)",
+      "PowerShell(Get-Item *)"
+    ]
+  }
+}
